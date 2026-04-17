@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Forest Fire Detection | AI-Powered Risk Analysis</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body>
+
+  <!-- ░░ BACKGROUND CANVAS ░░ -->
+  <div class="bg-layer">
+    <div class="ember" style="--x:12%;--delay:0s;--size:6px"></div>
+    <div class="ember" style="--x:28%;--delay:1.2s;--size:4px"></div>
+    <div class="ember" style="--x:55%;--delay:0.6s;--size:8px"></div>
+    <div class="ember" style="--x:73%;--delay:2s;--size:5px"></div>
+    <div class="ember" style="--x:88%;--delay:0.3s;--size:7px"></div>
+    <div class="ember" style="--x:40%;--delay:1.7s;--size:4px"></div>
+  </div>
+
+  <!-- ░░ HEADER ░░ -->
+  <header class="site-header">
+    <div class="logo">
+      <span class="logo-icon">🔥</span>
+      <span class="logo-text">FireSense<span class="logo-accent">AI</span></span>
+    </div>
+    <nav class="header-nav">
+      <a href="#form-section">Predict</a>
+      <a href="#info-section">About</a>
+    </nav>
+  </header>
+
+  <!-- ░░ HERO ░░ -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">Random Forest · ML-Powered</div>
+      <h1 class="hero-title">
+        Detect Forest<br/>
+        <span class="flame-text">Fire Risk</span><br/>
+        Instantly
+      </h1>
+      <p class="hero-sub">
+        Enter environmental parameters to get a real-time forest fire
+        probability assessment powered by machine learning.
+      </p>
+      <a href="#form-section" class="cta-btn">Run Analysis ↓</a>
+    </div>
+    <div class="hero-stat-row">
+      <div class="stat-card"><span class="stat-num">98%</span><span class="stat-label">Accuracy</span></div>
+      <div class="stat-card"><span class="stat-num">8</span><span class="stat-label">Parameters</span></div>
+      <div class="stat-card"><span class="stat-num">3</span><span class="stat-label">Risk Levels</span></div>
+    </div>
+  </section>
+
+  <!-- ░░ MAIN FORM ░░ -->
+  <section id="form-section" class="form-section">
+    <div class="section-label">FIRE RISK PREDICTION</div>
+    <h2 class="section-title">Enter Environmental Data</h2>
+
+    <div class="form-card">
+      <div class="form-grid">
+
+        <!-- FWI Indices Group -->
+        <div class="form-group-header">
+          <span class="group-icon">📊</span> FWI System Indices
+        </div>
+
+        <div class="field-wrap">
+          <label for="FFMC">FFMC <span class="unit">Fine Fuel Moisture Code</span></label>
+          <input type="number" id="FFMC" name="FFMC" step="0.1"
+                 min="{{ bounds.FFMC.min }}" max="{{ bounds.FFMC.max }}"
+                 placeholder="e.g. 90.6" required/>
+          <span class="hint">Range: {{ bounds.FFMC.min }} – {{ bounds.FFMC.max }}</span>
+        </div>
+
+        <div class="field-wrap">
+          <label for="DMC">DMC <span class="unit">Duff Moisture Code</span></label>
+          <input type="number" id="DMC" name="DMC" step="0.1"
+                 min="{{ bounds.DMC.min }}" max="{{ bounds.DMC.max }}"
+                 placeholder="e.g. 35.4" required/>
+          <span class="hint">Range: {{ bounds.DMC.min }} – {{ bounds.DMC.max }}</span>
+        </div>
+
+        <div class="field-wrap">
+          <label for="DC">DC <span class="unit">Drought Code</span></label>
+          <input type="number" id="DC" name="DC" step="0.1"
+                 min="{{ bounds.DC.min }}" max="{{ bounds.DC.max }}"
+                 placeholder="e.g. 669.1" required/>
+          <span class="hint">Range: {{ bounds.DC.min }} – {{ bounds.DC.max }}</span>
+        </div>
+
+        <div class="field-wrap">
+          <label for="ISI">ISI <span class="unit">Initial Spread Index</span></label>
+          <input type="number" id="ISI" name="ISI" step="0.1"
+                 min="{{ bounds.ISI.min }}" max="{{ bounds.ISI.max }}"
+                 placeholder="e.g. 6.7" required/>
+          <span class="hint">Range: {{ bounds.ISI.min }} – {{ bounds.ISI.max }}</span>
+        </div>
+
+        <!-- Weather Group -->
+        <div class="form-group-header">
+          <span class="group-icon">🌡️</span> Weather Conditions
+        </div>
+
+        <div class="field-wrap">
+          <label for="temp">Temperature <span class="unit">°C</span></label>
+          <input type="number" id="temp" name="temp" step="0.1"
+                 min="{{ bounds.temp.min }}" max="{{ bounds.temp.max }}"
+                 placeholder="e.g. 18.0" required/>
+          <span class="hint">Range: {{ bounds.temp.min }} – {{ bounds.temp.max }} °C</span>
+        </div>
+
+        <div class="field-wrap">
+          <label for="RH">Relative Humidity <span class="unit">%</span></label>
+          <input type="number" id="RH" name="RH" step="1"
+                 min="{{ bounds.RH.min }}" max="{{ bounds.RH.max }}"
+                 placeholder="e.g. 33" required/>
+          <span class="hint">Range: {{ bounds.RH.min }} – {{ bounds.RH.max }} %</span>
+        </div>
+
+        <div class="field-wrap">
+          <label for="wind">Wind Speed <span class="unit">km/h</span></label>
+          <input type="number" id="wind" name="wind" step="0.1"
+                 min="{{ bounds.wind.min }}" max="{{ bounds.wind.max }}"
+                 placeholder="e.g. 0.9" required/>
+          <span class="hint">Range: {{ bounds.wind.min }} – {{ bounds.wind.max }} km/h</span>
+        </div>
+
+        <div class="field-wrap">
+          <label for="rain">Rainfall <span class="unit">mm/m²</span></label>
+          <input type="number" id="rain" name="rain" step="0.1"
+                 min="{{ bounds.rain.min }}" max="{{ bounds.rain.max }}"
+                 placeholder="e.g. 0.0" required/>
+          <span class="hint">Range: {{ bounds.rain.min }} – {{ bounds.rain.max }} mm/m²</span>
+        </div>
+
+      </div><!-- /form-grid -->
+
+      <button class="predict-btn" id="predictBtn" onclick="runPrediction()">
+        <span class="btn-text">Analyze Fire Risk</span>
+        <span class="btn-icon">🔍</span>
+      </button>
+
+      <!-- Spinner -->
+      <div class="spinner-wrap" id="spinner" hidden>
+        <div class="fire-spinner">
+          <div class="flame f1"></div>
+          <div class="flame f2"></div>
+          <div class="flame f3"></div>
+        </div>
+        <p class="spinner-label">Analyzing environmental data…</p>
+      </div>
+
+    </div><!-- /form-card -->
+  </section>
+
+  <!-- ░░ RESULT PANEL ░░ -->
+  <section id="result-section" class="result-section" hidden>
+    <div class="result-card" id="resultCard">
+      <div class="result-header">
+        <div class="result-icon" id="resultIcon">🌲</div>
+        <div>
+          <div class="result-verdict" id="resultVerdict">—</div>
+          <div class="result-risk" id="resultRisk">—</div>
+        </div>
+      </div>
+
+      <!-- Probability gauge -->
+      <div class="gauge-wrap">
+        <div class="gauge-label">Fire Probability</div>
+        <div class="gauge-bar">
+          <div class="gauge-fill" id="gaugeFill"></div>
+        </div>
+        <div class="gauge-pct" id="gaugePct">0%</div>
+      </div>
+
+      <!-- Feature summary -->
+      <div class="feature-grid" id="featureGrid"></div>
+
+      <button class="reset-btn" onclick="resetForm()">← Run Another Analysis</button>
+    </div>
+  </section>
+
+  <!-- ░░ EDA IMAGES ░░ -->
+  <!-- <section id="eda-section" class="eda-section">
+    <div class="section-label">EXPLORATORY DATA ANALYSIS</div>
+    <h2 class="section-title">Dataset Insights</h2>
+    <div class="eda-grid">
+      <div class="eda-card">
+        <img src="{{ url_for('static', filename='img/class_distribution.png') }}" alt="Class Distribution" onerror="this.closest('.eda-card').style.display='none'"/>
+        <p>Class Distribution</p>
+      </div>
+      <div class="eda-card">
+        <img src="{{ url_for('static', filename='img/temp_distribution.png') }}" alt="Temperature" onerror="this.closest('.eda-card').style.display='none'"/>
+        <p>Temperature Distribution</p>
+      </div>
+      <div class="eda-card">
+        <img src="{{ url_for('static', filename='img/correlation_heatmap.png') }}" alt="Correlation" onerror="this.closest('.eda-card').style.display='none'"/>
+        <p>Feature Correlations</p>
+      </div>
+      <div class="eda-card">
+        <img src="{{ url_for('static', filename='img/fires_per_month.png') }}" alt="Monthly Fires" onerror="this.closest('.eda-card').style.display='none'"/>
+        <p>Fires per Month</p>
+      </div>
+      <div class="eda-card">
+        <img src="{{ url_for('static', filename='img/feature_importance.png') }}" alt="Feature Importance" onerror="this.closest('.eda-card').style.display='none'"/>
+        <p>Feature Importance (RF)</p>
+      </div>
+      <div class="eda-card">
+        <img src="{{ url_for('static', filename='img/random_forest_confusion.png') }}" alt="Confusion Matrix" onerror="this.closest('.eda-card').style.display='none'"/>
+        <p>Confusion Matrix (RF)</p>
+      </div>
+    </div>
+  </section> -->
+
+  <!-- ░░ INFO ░░ -->
+  <section id="info-section" class="info-section">
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-icon">🌲</div>
+        <h3>Dataset</h3>
+        <p>UCI Forest Fire dataset from Montesinho Natural Park, Portugal. 517 instances with FWI system indices and meteorological data.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">🤖</div>
+        <h3>Model</h3>
+        <p>Random Forest Classifier with 200 estimators, class-balanced weights, trained on 80% of the dataset with stratified splits.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">📈</div>
+        <h3>Risk Levels</h3>
+        <p><strong>Low</strong> &lt; 35% · <strong>Medium</strong> 35–60% · <strong>High</strong> &gt; 60% probability of fire occurrence.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ FOOTER ░░ -->
+  <footer class="site-footer">
+    <p>🔥 FireSense AI · Forest Fire Detection System · Built with Flask & Scikit-learn</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
